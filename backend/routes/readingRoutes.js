@@ -1,7 +1,8 @@
 const express = require("express");
-const router = express.Router();
 const requireAuth = require("../middlewares/authMiddleware");
 const readingController = require("../controllers/readingController");
+
+const router = express.Router();
 
 router.use(requireAuth);
 
