@@ -28,7 +28,7 @@ Backend and frontend setup instructions are split into their respective folders:
 - **Backend setup (PostgreSQL, `.env`, API routes):** [backend/README.md](./backend/README.md)
 - **Frontend setup (install, `.env`, running Vite):** [frontend/README.md](./frontend/README.md)
 
-## Approach & Decision Making
+## Approach
 
 When I started building Sweety, my main focus was keeping the project easy to follow and genuinely useful without overcomplicating it.
 
@@ -55,6 +55,10 @@ When I started building Sweety, my main focus was keeping the project easy to fo
 - **Reports & Monthly Trend Chart**
 
   ![Reports and Chart](./assets/Reports%20and%20Chart.png)
+
+- **Demo Recording:** 
+
+[Watch demo video](./assets/Demo-video.mp4)
 
 
 ## Notes
