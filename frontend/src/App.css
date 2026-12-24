@@ -497,6 +497,49 @@ button:disabled {
 	color: var(--muted);
 }
 
+/* MonthlyChart.jsx */
+.chart-card {
+	margin-top: 1.5rem;
+}
+
+.chart-box {
+	background: var(--bg);
+	border: 1.5px solid var(--bg);
+	border-radius: 18px;
+	padding: 1.25rem 1rem 0.75rem;
+}
+
+.chart-tooltip {
+	background: var(--fg);
+	color: var(--bg);
+	border-radius: 12px;
+	padding: 0.6rem 0.85rem;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.chart-tooltip-date {
+	display: block;
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--muted-on-dark);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.chart-tooltip-value {
+	display: block;
+	margin-top: 0.15rem;
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--bg);
+}
+
+.chart-tooltip-value small {
+	font-size: 0.75rem;
+	font-weight: 500;
+	color: var(--muted-on-dark);
+}
+
 /* Responsive */
 @media (max-width: 860px) {
 	.dashboard-grid,

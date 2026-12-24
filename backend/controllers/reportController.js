@@ -49,10 +49,11 @@ async function getReports(req, res) {
 
 		const ranges = getDateRanges(dateStr);
 
-		const [dailyStats, dailyReadings, mtdStats, prevMonthStats] = await Promise.all([
+		const [dailyStats, dailyReadings, mtdStats, mtdReadings, prevMonthStats] = await Promise.all([
 			ReportModel.getStatsForRange(userId, ranges.daily.start, ranges.daily.end),
 			ReportModel.getDailyReadings(userId, dateStr),
 			ReportModel.getStatsForRange(userId, ranges.monthToDate.start, ranges.monthToDate.end),
+			ReportModel.getReadingsForRange(userId, ranges.monthToDate.start, ranges.monthToDate.end),
 			ReportModel.getStatsForRange(userId, ranges.previousMonth.start, ranges.previousMonth.end),
 		]);
 
@@ -62,7 +63,10 @@ async function getReports(req, res) {
 				...formatReport(dailyStats, ranges.daily),
 				readings: dailyReadings,
 			},
-			monthToDate: formatReport(mtdStats, ranges.monthToDate),
+			monthToDate: {
+				...formatReport(mtdStats, ranges.monthToDate),
+				readings: mtdReadings,
+			},
 			previousMonth: formatReport(prevMonthStats, ranges.previousMonth),
 		});
 	} catch (err) {

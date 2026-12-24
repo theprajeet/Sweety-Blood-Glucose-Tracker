@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import ReadingForm from "../components/ReadingForm";
 import ReportCard from "../components/ReportCard";
+import MonthlyChart from "../components/MonthlyChart";
 
 const SLOT_LABELS = {
 	morning_fasting: "Morning (fasting)",
@@ -193,11 +194,14 @@ function Dashboard() {
 					{loading ? (
 						<p className="muted">Loading reports...</p>
 					) : (
-						<div className="reports-grid">
-							<ReportCard title="Daily" report={reports?.daily} />
-							<ReportCard title="Month-to-date" report={reports?.monthToDate} />
-							<ReportCard title="Previous month" report={reports?.previousMonth} />
-						</div>
+						<>
+							<div className="reports-grid">
+								<ReportCard title="Daily" report={reports?.daily} />
+								<ReportCard title="Month-to-date" report={reports?.monthToDate} />
+								<ReportCard title="Previous month" report={reports?.previousMonth} />
+							</div>
+							<MonthlyChart readings={reports?.monthToDate?.readings} />
+						</>
 					)}
 				</section>
 			</main>
