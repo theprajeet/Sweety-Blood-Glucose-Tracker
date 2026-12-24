@@ -56,10 +56,6 @@ When I started building Sweety, my main focus was keeping the project easy to fo
 
   ![Reports and Chart](./assets/Reports%20and%20Chart.png)
 
-- **Demo Recording:** 
-
-[Watch demo video](./assets/Demo-video.mp4)
-
 
 ## Notes
 
